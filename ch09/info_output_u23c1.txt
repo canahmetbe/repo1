@@ -1,0 +1,12 @@
+root@u23c1 
+---------- 
+OS: Ubuntu 24.04.4 LTS x86_64 
+Host: VMware Virtual Platform None 
+Kernel: 6.8.0-107-generic 
+Uptime: 3 hours, 10 mins 
+Packages: 854 (dpkg) 
+Shell: bash 5.2.21 
+Resolution: 1280x800 
+CPU: 12th Gen Intel i7-12800H (2) @ 2.803GHz 
+GPU: 00:0f.0 VMware SVGA II Adapter 
+Memory: 372MiB / 1920MiB 

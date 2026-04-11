@@ -1,0 +1,38 @@
+             .',;::::;,'.
+         .';:cccccccccccc:;,.
+      .;cccccccccccccccccccccc;.
+    .:cccccccccccccccccccccccccc:.
+  .;ccccccccccccc;.:dddl:.;ccccccc;.
+ .:ccccccccccccc;OWMKOOXMWd;ccccccc:.
+.:ccccccccccccc;KMMc;cc;xMMc;ccccccc:.
+,cccccccccccccc;MMM.;cc;;WW:;cccccccc,
+:cccccccccccccc;MMM.;cccccccccccccccc:
+:ccccccc;oxOOOo;MMM000k.;cccccccccccc:
+cccccc;0MMKxdd:;MMMkddc.;cccccccccccc;
+ccccc;XMO';cccc;MMM.;cccccccccccccccc'
+ccccc;MMo;ccccc;MMW.;ccccccccccccccc;
+ccccc;0MNc.ccc.xMMd;ccccccccccccccc;
+cccccc;dNMWXXXWM0:;cccccccccccccc:,
+cccccccc;.:odl:.;cccccccccccccc:,.
+ccccccccccccccccccccccccccccc:'.
+:ccccccccccccccccccccccc:;,..
+ ':cccccccccccccccc::;,.[1G[18A[42Croot@f38c1
+[42C----------
+[42COS: Fedora Linux 43 (Server Edition) x86_64
+[42CHost: VMware20,1
+[42CKernel: Linux 6.19.10-200.fc43.x86_64
+[42CUptime: 1 day, 8 hours, 49 mins
+[42CPackages: 847 (rpm)
+[42CShell: AnsiballZ_command.py
+[42CDisplay (Virtual-1): 1280x800, 60 Hz
+[42CTerminal: sshd 10.0p2
+[42CCPU: 2 x 12th Gen Intel(R) Core(TM) i7-12800H (2) @ 2.80 GHz
+[42CGPU: VMware SVGA II Adapter
+[42CMemory: 770.41 MiB / 1.86 GiB (40%)
+[42CSwap: 8.00 KiB / 1.86 GiB (0%)
+[42CDisk (/): 3.32 GiB / 14.94 GiB (22%) - xfs
+[42CLocal IP (ens160): 192.168.127.151/24
+[42CLocale: en_US.UTF-8
+[42C
+[42C[40m   [41m   [42m   [43m   [44m   [45m   [46m   [47m   [m
+[42C[100m   [101m   [102m   [103m   [104m   [105m   [106m   [107m   [m

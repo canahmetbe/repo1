@@ -1,0 +1,23 @@
+---
+- name: Install and run system info command
+  hosts: all
+  gather_facts: true
+  become: true
+  
+  tasks:
+    - name: Install system info package
+      ansible.builtin.package:
+        name: "{{ 'fastfetch' if ansible_distribution == 'Fedora' else 'neofetch' }}"
+        state: present
+
+    - name: Run info command and save output
+      # Use --pipe for fastfetch to get clean text for the file
+      ansible.builtin.shell: "{{ 'fastfetch --pipe' if ansible_distribution == 'Fedora' else 'neofetch --stdout' }}"
+      register: sys_info_output
+
+    - name: Save output to file on Control Machine
+      ansible.builtin.copy:
+        content: "{{ sys_info_output.stdout }}"
+        dest: "./info_output_{{ inventory_hostname }}.txt"
+      delegate_to: localhost
+      become: false
