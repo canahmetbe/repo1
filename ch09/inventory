@@ -12,6 +12,8 @@ u23c2 ansible_host=192.168.127.162
 fedora
 ubuntu
 
-[all:vars]
+#[all:vars]
 # You can place global variables here, such as:
 # ansible_user=myuser
+[all:vars]
+ansible_become_pass=Pp123456

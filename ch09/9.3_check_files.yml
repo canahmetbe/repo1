@@ -1,0 +1,16 @@
+---
+- name: Check File Contents Play
+  hosts: all
+  become: true
+  gather_facts: false
+  collections:
+    - ansible.builtin
+
+  tasks:
+    - name: get contents of a file
+      ansible.builtin.command: cat /var/www/html/index.html
+      register: file_output
+
+    - name: View the file contents
+      ansible.builtin.debug:
+        msg: "{{ file_output.stdout.split('\n') }}"

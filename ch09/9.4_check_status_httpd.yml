@@ -1,0 +1,17 @@
+---
+- name: Check httpd status
+  hosts: fedora
+  become: true
+  gather_facts: true
+  collections:
+    - ansible.builtin
+
+  tasks:
+    - name: Run systemctl status command
+      ansible.builtin.command: systemctl status httpd
+      register: apache_status_output
+      ignore_errors: true  # Prevents playbook from stopping if service is down
+
+    - name: Print httpd status
+      ansible.builtin.debug:
+        var: apache_status_output.stdout_lines

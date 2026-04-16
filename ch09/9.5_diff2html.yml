@@ -1,0 +1,14 @@
+---
+- name: Run compare.py
+  hosts: localhost
+  become: true
+  collections:
+    - ansible.builtin
+
+  tasks:
+    - name: Run comparison script
+      ansible.builtin.command: python3 ./compare.py
+      # Optional: Helps Ansible understand where the script is if you run 
+      # the playbook from a different directory
+      args:
+        chdir: "{{ playbook_dir }}"

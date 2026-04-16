@@ -1,0 +1,44 @@
+---
+- name: Infrastructure Update Play
+  hosts: all
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: install updates (Ubuntu)
+      tags: always
+      ansible.builtin.apt:
+        upgrade: dist
+        update_cache: yes
+      when: ansible_distribution == "Ubuntu"
+
+    - name: install updates (Fedora)
+      tags: always
+      ansible.builtin.dnf:
+        update_only: yes
+        update_cache: yes
+      when: ansible_distribution == "Fedora"
+
+- name: Web Server Installation Play
+  hosts: linux
+  become: true
+
+  tasks:
+    - name: install apache2 & PHP packages for Ubuntu
+      tags: ubuntu, apache
+      ansible.builtin.apt:
+        name:
+          - apache2
+          - libapache2-mod-php
+        state: latest
+      when: ansible_distribution == "Ubuntu"
+
+    - name: install httpd & php packages for Fedora
+      tags: fedora, httpd
+      ansible.builtin.dnf:
+        name:
+          - httpd
+          - "@php"
+          - php-common
+        state: present
+      when: ansible_distribution == "Fedora"

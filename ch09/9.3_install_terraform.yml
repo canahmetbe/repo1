@@ -1,0 +1,21 @@
+---
+- hosts: f38c1
+  become: true
+  gather_facts: false
+  collections:
+    - ansible.builtin
+
+  tasks:
+    - name: Install unzip
+      ansible.builtin.package:
+        name: unzip
+        state: present
+
+    - name: Install Terraform (v1.14.8)
+      ansible.builtin.unarchive:
+        src: https://releases.hashicorp.com/terraform/1.14.8/terraform_1.14.8_linux_amd64.zip
+        dest: /usr/local/bin
+        remote_src: yes
+        owner: root
+        group: root
+        mode: '0755'  # Ensures the binary is executable

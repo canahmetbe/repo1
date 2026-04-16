@@ -1,0 +1,25 @@
+---
+- name: Update ServerAdmin Email
+  hosts: fedora
+  become: true
+  collections:
+    - ansible.builtin
+
+  tasks:
+    - name: Change the e-mail address for httpd admin
+      tags: apache,fedora,httpd
+      ansible.builtin.lineinfile:
+        path: /etc/httpd/conf/httpd.conf
+        regexp: '^ServerAdmin'
+        line: ServerAdmin jdoe@ansnetauto.com
+      when: ansible_distribution == "Fedora"
+      register: httpd_config_result
+
+    - name: Restart httpd for Fedora
+      tags: apache,fedora,httpd
+      ansible.builtin.service:
+        name: httpd
+        state: restarted
+      when: 
+        - ansible_distribution == "Fedora"
+        - httpd_config_result.changed

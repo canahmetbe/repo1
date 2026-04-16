@@ -1,0 +1,14 @@
+---
+- name: Reboot Fedora Play
+  hosts: fedora
+  become: true
+  gather_facts: false
+  collections:
+    - ansible.builtin
+
+  tasks:
+    - name: Reboot Fedora server
+      ansible.builtin.reboot:
+        reboot_timeout: 600
+        test_command: uptime
+        connect_timeout: 60

@@ -1,0 +1,21 @@
+---
+- name: Check httpd status
+  hosts: fedora
+  become: true
+  gather_facts: true
+  collections:
+    - ansible.builtin
+
+  tasks:
+    - name: Start httpd service
+      ansible.builtin.systemd:
+        name: httpd
+        state: started
+
+    - name: Run systemctl status command
+      ansible.builtin.command: systemctl status httpd
+      register: httpd_status_output
+
+    - name: Print httpd status
+      ansible.builtin.debug:
+        var: httpd_status_output.stdout_lines
