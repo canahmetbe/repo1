@@ -1,0 +1,13 @@
+---
+- hosts: all
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Create a new user with sudo access
+      ansible.builtin.user:
+        name: jsmith
+        group: root
+        # If 'fedora' is in the host's groups, use 'wheel', else use 'sudo'
+        groups: "{{ 'wheel' if 'fedora' in group_names else 'sudo' }}"
+        append: yes
+        shell: /bin/bash

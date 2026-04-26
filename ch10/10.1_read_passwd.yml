@@ -1,0 +1,16 @@
+---
+- name: Read and filter passwd file
+  hosts: all
+  become: true
+  gather_facts: false
+  collections:
+    - ansible.builtin
+
+  tasks:
+    - name: Read /etc/passwd file content
+      ansible.builtin.command: cat /etc/passwd
+      register: file_output
+
+    - name: View the last three lines of the file
+      ansible.builtin.debug:
+        msg: "{{ file_output.stdout_lines[-3:] }}"

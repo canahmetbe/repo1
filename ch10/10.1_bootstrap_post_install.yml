@@ -1,0 +1,12 @@
+---
+- name: Post-install package deployment
+  hosts: all
+  become: true
+  tasks:
+    - name: Install nmap and vsftpd
+      ansible.builtin.package:
+        name:
+          - nmap
+          - vsftpd
+        state: latest
+      when: ansible_distribution in ["Fedora", "Ubuntu"]

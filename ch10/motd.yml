@@ -1,0 +1,13 @@
+---
+- hosts: all
+  become: true
+  vars:
+    system_administrator: "jsmith"
+  tasks:
+    - name: Configure dynamic MOTD
+      ansible.builtin.template:
+        src: motd.j2
+        dest: /etc/motd
+        owner: root
+        group: root
+        mode: '0644'

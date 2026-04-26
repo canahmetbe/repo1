@@ -1,0 +1,13 @@
+# Original settings # These were the original configurations or enabled features
+Include /etc/ssh/sshd_config.d/*.conf # Include additional configuration files from this directory
+AuthorizedKeysFile .ssh/authorized_keys # Specify the file containing authorized public keys for user authentication
+Subsystem sftp /usr/libexec/openssh/sftp-server # Define the SFTP subsystem and specify the path to the SFTP server binary
+### ADDED BY Network Automation ADMIN ### # New configurations to enable SFTP
+Match User {{sftp_user}} # Apply the following settings only to the specified user
+ForceCommand internal-sftp # Force the use of SFTP and prevent shell access 
+PasswordAuthentication yes # Allow password authentication for the specified user
+ChrootDirectory {{sftp_dir}} # Set the root directory for the specified user to the specified directory
+PermitTunnel no # Disable tunneling
+AllowAgentForwarding no # Disable agent forwarding
+AllowTcpForwarding no # Disable TCP forwarding
+X11Forwarding no # Disable X11 forwarding

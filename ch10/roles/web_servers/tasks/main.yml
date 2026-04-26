@@ -1,0 +1,42 @@
+---
+- name: install httpd and PHP packages
+  ansible.builtin.package:
+    name:
+      - "{{ http_package_name }}" # Only change the highlighted
+      - "{{ php_package_name }}" # Only change the highlighted
+    state: latest
+  tags: [apache, httpd, ubuntu, fedora]
+
+- name: Ensure Apache is started and enabled
+  ansible.builtin.service:
+    name: "{{ 'apache2' if ansible_distribution == 'Ubuntu' else 'httpd' }}"
+    state: started
+    enabled: yes
+  tags: [apache, httpd, fedora, ubuntu]
+
+- name: Change e-mail address for httpd admin (Fedora)
+  ansible.builtin.lineinfile:
+    path: /etc/httpd/conf/httpd.conf
+    regexp: '^ServerAdmin'
+    line: 'ServerAdmin admin@ansnetauto.com'
+  when: ansible_distribution == "Fedora"
+  register: httpd_config  # Note: hyphens like 'httpd-config' are not allowed in variable names
+  tags: [apache, httpd, fedora]
+
+- name: Restart httpd for Fedora if config changed
+  ansible.builtin.service:
+    name: httpd
+    state: restarted
+  when: 
+    - ansible_distribution == "Fedora"
+    - httpd_config.changed
+  tags: [apache, httpd, fedora]
+
+- name: Copy default html file from site
+  ansible.builtin.copy:
+    src: default_site.html
+    dest: /var/www/html/index.html
+    owner: root
+    group: root
+    mode: '0644'
+  tags: [apache, httpd, apache2]

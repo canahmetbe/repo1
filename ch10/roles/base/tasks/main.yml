@@ -1,0 +1,23 @@
+---
+- name: Create the jsmith user
+  ansible.builtin.user:
+    name: jsmith
+    # Conditional logic: RedHat (Fedora) uses 'wheel', Debian (Ubuntu) uses 'sudo'
+    groups: "{{ 'wheel' if ansible_os_family == 'RedHat' else 'sudo' }}"
+    append: yes
+    shell: /bin/bash
+
+- name: Add ssh key for jsmith
+  ansible.posix.authorized_key:
+    user: jsmith
+    state: present
+    key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE/RGfLj6xOKzEkc7ktNgrnVbNOH1Bn6Fk7qOozxlwan ansible"
+
+- name: Add sudoers file for jsmith
+  ansible.builtin.copy:
+    src: sudoer_jsmith
+    dest: /etc/sudoers.d/jsmith
+    owner: root
+    group: root
+    mode: '0440'
+    validate: /usr/sbin/visudo -cf %s

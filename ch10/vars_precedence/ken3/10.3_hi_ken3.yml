@@ -1,0 +1,9 @@
+---
+- hosts: localhost
+  gather_facts: false
+  vars:
+    my_variable: 'Barbie'
+  tasks:
+    - name: Print Hi, Ken!
+      ansible.builtin.debug:
+        msg: "Hi, {{ my_variable | default('Ken') }}!"

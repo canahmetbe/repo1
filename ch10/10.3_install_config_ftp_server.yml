@@ -1,0 +1,70 @@
+---
+- name: Install and configure vsftpd server
+  hosts: file_servers
+  become: true
+  vars:
+    ftp_root_dir: /var/ftp
+    ftp_port: 21
+    ftp_users:
+      - name: jsparrow
+        password: LizSwann2003
+      - name: ppan
+        password: TinkerBell1902
+
+  tasks:
+    - name: Install vsftpd server
+      ansible.builtin.dnf:  # Fedora uses dnf (yum works too, but dnf is current)
+        name: vsftpd
+        state: present
+
+    - name: Ensure vsftpd.conf exists
+      ansible.builtin.file:
+        path: /etc/vsftpd/vsftpd.conf  # Correct path for Fedora
+        state: touch
+        mode: '0644'
+
+    - name: Configure vsftpd server settings
+      ansible.builtin.lineinfile:
+        path: /etc/vsftpd/vsftpd.conf
+        regexp: "^{{ item.key }}="
+        line: "{{ item.key }}={{ item.value }}"
+      loop: "{{ lookup('dict', vsftpd_settings) }}"
+      vars:
+        vsftpd_settings:
+          anonymous_enable: 'NO'
+          local_enable: 'YES'
+          write_enable: 'YES'
+          local_umask: '022'
+          pam_service_name: 'vsftpd'
+          allow_writeable_chroot: 'YES'
+
+    - name: Create FTP Users
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        password: "{{ item.password | password_hash('sha512') }}"
+        create_home: yes
+        home: "{{ ftp_root_dir }}/{{ item.name }}"
+        shell: /bin/bash
+      loop: "{{ ftp_users }}"
+
+    - name: Configure FTP Directory Permissions
+      ansible.builtin.file:
+        path: "{{ ftp_root_dir }}/{{ item.name }}"
+        state: directory
+        mode: '2775'
+        owner: "{{ item.name }}"
+        group: "{{ item.name }}"
+      loop: "{{ ftp_users }}"
+
+    - name: Allow FTP through Firewall
+      ansible.posix.firewalld:
+        service: ftp
+        permanent: yes
+        state: enabled
+        immediate: yes
+
+    - name: Restart and Enable vsftpd service
+      ansible.builtin.service:
+        name: vsftpd
+        state: restarted
+        enabled: yes

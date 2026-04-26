@@ -1,0 +1,10 @@
+- name: Reboot servers
+  hosts: all
+  become: yes
+  become_method: sudo
+
+  vars_files:
+    - vars.yml
+  tasks:
+    - name: Reboot servers
+      ansible.builtin.reboot:

@@ -1,0 +1,21 @@
+---
+- hosts: f38c1
+  become: true
+  vars:
+    file_path: "/home/jsmith/top5.txt" # Using absolute path for reliability
+  
+  tasks:
+    - name: remove first line from file
+      ansible.builtin.shell: |
+        tail -n +2 {{ file_path }} > {{ file_path }}.tmp && \
+        mv {{ file_path }}.tmp {{ file_path }}
+      # This task will always report "changed" because shell modules are not inherently idempotent.
+
+    - name: read file
+      ansible.builtin.shell: "cat {{ file_path }}"
+      register: file_contents
+      check_mode: no # Ensures this runs even if you use --check
+
+    - name: display file contents
+      ansible.builtin.debug:
+        var: file_contents.stdout_lines

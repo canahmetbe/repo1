@@ -1,0 +1,43 @@
+---
+- name: Update Systems and Setup User
+  hosts: all
+  become: true
+  gather_facts: true  # Required for ansible_distribution to work
+  
+  pre_tasks:
+    - name: Install updates (Ubuntu)
+      tags: always
+      ansible.builtin.apt:
+        upgrade: dist
+        update_cache: yes
+      when: ansible_distribution == "Ubuntu"
+
+    - name: Install updates (Fedora)
+      tags: always
+      ansible.builtin.dnf:
+        update_only: yes
+        update_cache: yes
+      when: ansible_distribution == "Fedora"
+
+  tasks:
+    - name: Create a new user - jsmith
+      tags: always
+      ansible.builtin.user:
+        name: jsmith
+        groups: "{{ 'wheel' if ansible_os_family == 'RedHat' else 'sudo' }}"
+        append: yes
+
+    - name: Add ssh key for jsmith
+      tags: always
+      ansible.posix.authorized_key:
+        user: jsmith
+        key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE/RGfLj6xOKzEkc7ktNgrnVbNOH1Bn6Fk7qOozxlwan ansible"
+
+    - name: Add sudoers file for jsmith
+      tags: always
+      ansible.builtin.copy:
+        src: files/sudoer_jsmith
+        dest: /etc/sudoers.d/jsmith
+        owner: root
+        group: root
+        mode: '0440'

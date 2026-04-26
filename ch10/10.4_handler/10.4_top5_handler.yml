@@ -1,0 +1,38 @@
+---
+- hosts: f38c1
+  become: true
+  gather_facts: false
+  vars:
+    # On many systems, ./ refers to the Ansible remote_tmp. 
+    # It's safer to use an absolute path or ~/ for clarity.
+    file_path: "/home/jsmith/top5.txt" 
+    file_contents: |
+      London
+      Paris
+      New York
+      Sydney
+      Tokyo
+
+  tasks:
+    - name: check if the file exists
+      ansible.builtin.stat:
+        path: "{{ file_path }}"
+      register: file_info
+
+    - name: create the file if it does not exist
+      ansible.builtin.file:
+        path: "{{ file_path }}"
+        state: touch
+        mode: "0666"
+      when: not file_info.stat.exists
+
+    - name: ensure the file has specific contents
+      ansible.builtin.copy:
+        dest: "{{ file_path }}"
+        content: "{{ file_contents }}"
+      notify: file_changed 
+
+  handlers:
+    - name: file_changed
+      ansible.builtin.debug:
+        msg: "Your file has been changed!"

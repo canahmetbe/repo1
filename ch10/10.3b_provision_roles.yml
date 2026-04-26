@@ -1,0 +1,29 @@
+---
+- name: Master Infrastructure Provisioning
+  hosts: all
+  become: true
+  tasks:
+    - name: Update package cache
+      ansible.builtin.package:
+        update_cache: yes
+      changed_when: false
+      tags: [always, update]
+
+- name: Apply specialized roles
+  hosts: all
+  become: true
+  roles:
+    - role: base
+      tags: base
+      
+    - role: db_servers
+      when: "'db_servers' in group_names"
+      tags: db
+      
+    - role: file_servers
+      when: "'file_servers' in group_names"
+      tags: file
+      
+    - role: web_servers
+      when: "'web_servers' in group_names"
+      tags: web

@@ -1,0 +1,33 @@
+---
+- name: Post-install package and service deployment
+  hosts: all
+  become: true
+  tasks:
+    - name: Install nmap and vsftpd
+      ansible.builtin.package:
+        name:
+          - nmap
+          - vsftpd
+        state: latest
+      when: ansible_distribution in ["Fedora", "Ubuntu"]
+
+    - name: Ensure vsftpd is started and enabled
+      ansible.builtin.service:
+        name: vsftpd
+        state: started
+        enabled: yes
+
+    - name: Open FTP port in firewall (Fedora)
+      ansible.builtin.firewalld:
+        service: ftp
+        permanent: yes
+        state: enabled
+        immediate: yes
+      when: ansible_distribution == "Fedora"
+
+    - name: Open FTP port in firewall (Ubuntu)
+      community.general.ufw:
+        rule: allow
+        port: '21'
+        proto: tcp
+      when: ansible_distribution == "Ubuntu"

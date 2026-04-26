@@ -1,0 +1,11 @@
+[all:vars]
+ansible_become_pass='{{ ansible_become_pass }}' # take special care, type in word-by-word
+ansible_ssh_private_key_file=~/.ssh/ansible
+ansible_user=jdoe
+# ansible_user='{{ user_name }}' # optional, so hashed out
+# ansible_become=yes # optional, so hashed out
+# ansible_become_method=sudo # optional, so hashed out
+[all]
+f38c1 ansible_host=192.168.127.151
+u23c1 ansible_host=192.168.127.161
+u23c2 ansible_host=192.168.127.162
